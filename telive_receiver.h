@@ -4,6 +4,7 @@
 #include <libxml/parser.h>
 #include <libxml/xmlerror.h>
 #include <stdint.h>
+#include <time.h>
 
 #ifndef GRXMLRPC_H
 #define GRXMLRPC_H

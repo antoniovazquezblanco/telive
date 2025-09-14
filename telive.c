@@ -295,6 +295,9 @@ char encryption_info[3][8] = {"", "CLEAR", "Crypt"};
 enum telive_screen { DISPLAY_IDX, DISPLAY_FREQ, DISPLAY_END };
 int display_state=DISPLAY_IDX;
 
+int get_scan_range(char *list,int item);
+int tune_grxml_receiver(char *url,int rxid,uint32_t freq,int force);
+
 void appendfile(char *file,char *msg) {
 	FILE *f;
 	f=fopen(file,"ab");
@@ -1526,7 +1529,7 @@ void tickf ()
 	}
 	if ((current_timeval.tv_sec-last_10s_event)>9) {
 		/* this gets executed every 10 seconds */
-		timeout_receivers(grxml_url);
+		timeout_receivers();
 		if (receiver_ppm_autocorrect) grxml_autocorrect_ppm(grxml_url); 
 		//if ((freq_changed)&&(displayedwin==freqwin)) display_freq();
 		last_10s_event=current_timeval.tv_sec;
